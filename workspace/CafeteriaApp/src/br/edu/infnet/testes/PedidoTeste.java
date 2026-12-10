@@ -3,6 +3,7 @@ package br.edu.infnet.testes;
 import br.edu.infnet.app.DespachoPedido;
 import br.edu.infnet.app.Endereco;
 import br.edu.infnet.app.Pedido;
+import br.edu.infnet.app.PedidoPadrao;
 import br.edu.infnet.app.Prioridade;
 
 public class PedidoTeste {
@@ -18,7 +19,7 @@ public class PedidoTeste {
 		
 		Endereco endElberth = new Endereco("rua tal", "cidade tal", "20010-020");
 		
-		Pedido pedidoElberth = new Pedido();
+		PedidoPadrao pedidoElberth = new PedidoPadrao();
 		pedidoElberth.setCodigo("ELM1234");
 		pedidoElberth.setCliente("Elberth");
 		pedidoElberth.setQuantidade(2);
@@ -31,7 +32,7 @@ public class PedidoTeste {
 		
 		Endereco endZeGuilherme = new Endereco("rua do gui", "cidade gui", "22010-020");
 		
-		Pedido pedidoZeGuilherme = new Pedido("JOS3456", "José Gui");
+		PedidoPadrao pedidoZeGuilherme = new PedidoPadrao("JOS3456", "José Gui");
 		pedidoZeGuilherme.setQuantidade(2);
 		pedidoZeGuilherme.setValor(25.50);
 		pedidoZeGuilherme.setPrioridade(Prioridade.URGENTE);
@@ -40,7 +41,7 @@ public class PedidoTeste {
 		despachos[1] = new DespachoPedido(pedidoZeGuilherme.getCodigo(), pedidoZeGuilherme.getDataCriacao());
 
 		try {
-			Pedido pedidoAnna = new Pedido("ABC1234", "Annnnna", 4);
+			PedidoPadrao pedidoAnna = new PedidoPadrao("ABC1234", "Annnnna", 4);
 			pedidoAnna.setValor(0);
 			pedidoAnna.setPrioridade(Prioridade.LEVE);
 			pedidoAnna.impressao();
@@ -50,7 +51,7 @@ public class PedidoTeste {
 		
 		Endereco endLidiano = new Endereco("rua do lid", "cidade lid", "23010-020");
 
-		Pedido pedidoLidiano = new Pedido("LID1234", "Lidiano", 8, 24.25);
+		PedidoPadrao pedidoLidiano = new PedidoPadrao("LID1234", "Lidiano", 8, 24.25);
 		pedidoLidiano.setPrioridade(Prioridade.LEVE);
 		pedidoLidiano.setEndereco(endLidiano);
 		pedidoLidiano.impressao();
@@ -58,7 +59,7 @@ public class PedidoTeste {
 		
 		Endereco endPedido = new Endereco("rua do pedido", "cidade pedido", "24010-020");
 
-		Pedido oPedido = new Pedido("FLA0000", "Sandoval", 12, 10);
+		PedidoPadrao oPedido = new PedidoPadrao("FLA0000", "Sandoval", 12, 10);
 		oPedido.setEndereco(endPedido);
 		System.out.println("A data de criação do pedido " + oPedido.getCodigo() + " é " + oPedido.getDataCriacao());
 		despachos[3] = new DespachoPedido(oPedido.getCodigo(), oPedido.getDataCriacao());
