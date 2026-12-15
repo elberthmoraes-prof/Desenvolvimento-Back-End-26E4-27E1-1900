@@ -120,7 +120,18 @@ public class MapTeste {
 
 			System.out.println("Aluno: " + aluno);
 		}
+		
+		// ========================================
+		// VALUES
+		// ========================================
 
+		System.out.println();
+		System.out.println("=== CIDADES X ALUNOS ===");
+
+		for(Map.Entry<String, String> item : alunoPorCidade.entrySet()) {
+			System.out.println(item.getKey() + " - " + item.getValue());
+		}
+		
 		// ========================================
 		// CONVERTER VALUES PARA LIST
 		// ========================================
