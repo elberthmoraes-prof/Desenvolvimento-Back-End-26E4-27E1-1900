@@ -36,6 +36,10 @@ public class LambdaTeste {
 		for(Pedido p : aMinhaLista) {
 			System.out.println("URGENTE? " + p.getCodigo());
 		}
+		aMinhaLista = novoFiltrar(lista, criterioUrgente);
+		for(Pedido p : aMinhaLista) {
+			System.out.println("NOVO URGENTE? " + p.getCodigo());
+		}
 		
 		CriterioPedido criterioCaro = pedido -> pedido.getValor() > 10;
 		aMinhaLista = filtrar(lista, criterioCaro);
@@ -54,6 +58,11 @@ public class LambdaTeste {
 		for(Pedido p : pedidosPadrao) {
 			System.out.println("PADRÃO? " + p.getCodigo());
 		}
+	}
+	
+	private static List<Pedido> novoFiltrar(List<Pedido> pedidos, CriterioPedido criterio){
+
+		return pedidos.stream().filter(criterio::testar).toList();
 	}
 	
 	private static List<Pedido> filtrar(List<Pedido> pedidos, CriterioPedido criterio){
